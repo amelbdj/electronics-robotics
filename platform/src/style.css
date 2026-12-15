@@ -1,0 +1,401 @@
+/* ==========================================================================
+   style.css : l'apparence du site.
+   Tout repose sur des "variables CSS" (--nom) définies une seule fois :
+   le mode sombre se contente de changer leurs valeurs.
+   ========================================================================== */
+
+/* ---------- 1. Couleurs : thème clair (cahier de labo) ---------- */
+:root {
+  --bg: #eef1ec;          /* papier légèrement vert-gris */
+  --surface: #fbfcf9;
+  --ink: #1c2630;         /* encre */
+  --muted: #5a6570;
+  --line: #d3d9d1;
+  --grid: rgb(28 38 48 / 0.05);
+  --accent: #9a5a22;      /* cuivre, comme un fil électrique */
+  --accent-ink: #fff;
+  --resistor: #d8c196;    /* corps beige d'une résistance */
+  --lead: #9aa3a6;        /* pattes métalliques */
+
+  /* Code couleur des résistances : une couleur par phase */
+  --c-brown: #7a4a2a;
+  --c-red: #c4302b;
+  --c-orange: #e07a1f;
+  --c-yellow: #d9ad17;
+  --c-green: #3a9450;
+  --c-blue: #2d6bc0;
+
+  --radius-s: 6px;
+  --radius-l: 18px;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+
+/* ---------- 2. Thème sombre (plaque de circuit imprimé la nuit) ---------- */
+:root[data-theme='dark'] {
+  --bg: #10181b;
+  --surface: #172226;
+  --ink: #e2e8e3;
+  --muted: #95a39f;
+  --line: #29383c;
+  --grid: rgb(226 232 227 / 0.035);
+  --accent: #e0985a;
+  --accent-ink: #10181b;
+  --resistor: #c9b088;
+  --lead: #6f7c80;
+  --c-brown: #a86c44;
+  --c-red: #e4524b;
+  --c-orange: #f0913a;
+  --c-yellow: #f0c93e;
+  --c-green: #56b56b;
+  --c-blue: #5b93e6;
+  color-scheme: dark;
+}
+
+/* ---------- 3. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* Quadrillage discret, comme une feuille de cahier */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.9rem); font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 650; }
+h3 { font-size: 1.2rem; font-weight: 650; }
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+code {
+  font-family: var(--font-code);
+  font-size: 0.88em;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.muted { color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; list-style: none; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--surface); padding: 0.5rem 1rem; }
+
+/* ---------- 4. Mise en page : menu à gauche, contenu à droite ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem 1.25rem;
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  font: 700 1.1rem/1.1 var(--font-display);
+}
+/* Le logo : une mini résistance faite en CSS */
+.brand-mark {
+  flex: none;
+  width: 42px;
+  height: 18px;
+  border-radius: 9px;
+  background:
+    linear-gradient(90deg,
+      transparent 9px, var(--c-brown) 9px 13px,
+      transparent 13px 18px, var(--c-red) 18px 22px,
+      transparent 22px 27px, var(--c-orange) 27px 31px, transparent 31px),
+    var(--resistor);
+}
+
+#nav { display: flex; flex-direction: column; gap: 0.15rem; }
+#nav a {
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-s);
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+#nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+#nav a[aria-current] { color: var(--ink); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+.theme-toggle, .menu-toggle {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+.theme-toggle { margin-top: auto; }
+.theme-toggle:hover, .menu-toggle:hover { border-color: var(--muted); }
+.menu-toggle { display: none; }
+
+main {
+  width: 100%;
+  max-width: 820px;
+  padding: 3.5rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+}
+main:focus { outline: none; }
+
+/* ---------- 5. Tableau de bord ---------- */
+.hero { margin-bottom: 3.5rem; }
+.hero-kicker { color: var(--muted); margin: 0 0 0.75rem; font-weight: 700; }
+.hero h1 { max-width: 22ch; }
+.hero-sub { color: var(--muted); margin: 0 0 2.5rem; }
+
+/* La résistance géante : l'élément signature du site */
+.resistor {
+  display: flex;
+  align-items: center;
+  margin: 0 0 1.25rem;
+}
+.lead {
+  flex: 1 1 0;
+  min-width: 1.5rem;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--lead);
+}
+.resistor-body {
+  flex: 0 1 560px;
+  display: flex;
+  justify-content: space-evenly;
+  height: clamp(88px, 14vw, 128px);
+  padding: 0 7%;
+  border-radius: 999px;
+  background:
+    radial-gradient(120% 90% at 50% 15%, rgb(255 255 255 / 0.35), transparent 60%),
+    var(--resistor);
+  box-shadow: inset 0 -10px 18px rgb(0 0 0 / 0.14);
+}
+/* Chaque anneau : la partie basse (remplie) est colorée, le haut reste pâle. */
+.band {
+  --color: var(--c-brown);
+  width: clamp(14px, 3vw, 24px);
+  background: linear-gradient(to top,
+    var(--color) var(--fill),
+    color-mix(in srgb, var(--color) 38%, var(--resistor)) var(--fill));
+  transition: transform 0.2s ease;
+}
+.band:hover { transform: scaleY(1.06); }
+.band-brown { --color: var(--c-brown); }
+.band-red { --color: var(--c-red); }
+.band-orange { --color: var(--c-orange); }
+.band-yellow { --color: var(--c-yellow); }
+.band-green { --color: var(--c-green); }
+.band-blue { --color: var(--c-blue); }
+
+.resistor-legend { color: var(--muted); max-width: 62ch; font-size: 0.95rem; }
+.resistor-legend strong { color: var(--ink); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.button {
+  display: inline-block;
+  font: 700 1rem/1 var(--font-body);
+  padding: 0.85rem 1.2rem;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { border-color: var(--muted); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.button.primary:hover { filter: brightness(1.08); }
+
+.block { margin-top: 3rem; }
+.rule {
+  padding: 1.5rem 1.75rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 var(--radius-l) var(--radius-l) 0;
+}
+.rule h2 { font-size: 1.15rem; }
+.prose-short { margin: 0; font-size: 1.15rem; max-width: 55ch; }
+
+/* ---------- 6. Listes de documents ---------- */
+.doc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.doc-list li { border-bottom: 1px solid var(--line); }
+.doc-link {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.95rem 0.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.doc-link:hover .doc-title { color: var(--accent); }
+.doc-title { font-weight: 700; }
+.doc-kind { font-size: 0.85rem; color: var(--muted); }
+.doc-tasks { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+
+/* ---------- 7. Planning et phases ---------- */
+.page-head { margin-bottom: 2.5rem; }
+.page-head p { max-width: 62ch; }
+
+.phase {
+  --phase: var(--c-brown);
+  margin-bottom: 2.25rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  scroll-margin-top: 1.5rem;
+}
+.phase.compact { padding-bottom: 0.5rem; }
+.phase-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.phase-head h2 { margin: 0; font-size: 1.3rem; }
+.phase-head p { margin: 0.15rem 0 0; font-size: 0.9rem; }
+/* Le numéro de phase est une "pastille" de la couleur de l'anneau correspondant */
+.phase-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--phase);
+  color: #fff;
+  font: 700 1.1rem/1 var(--font-display);
+}
+.phase-pct { margin-left: auto; font: 650 1.1rem/1 var(--font-display); color: var(--muted); }
+.phase-desc { color: var(--muted); margin: 0.75rem 0 0.25rem; max-width: 64ch; }
+
+.sessions { list-style: none; margin: 0; padding: 0; }
+.session {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.session-id { font: 650 0.95rem/1 var(--font-display); color: var(--muted); }
+.status-validee .session-label { color: var(--muted); }
+.status-validee .session-id { color: var(--phase); }
+
+.status {
+  font: 700 0.85rem/1 var(--font-body);
+  min-width: 6.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.status:hover { border-color: var(--muted); }
+.status-en-cours .status {
+  color: var(--ink);
+  border-color: var(--phase);
+  background: color-mix(in srgb, var(--phase) 14%, transparent);
+}
+.status-validee .status { color: #fff; border-color: var(--phase); background: var(--phase); }
+
+/* ---------- 8. Lecture d'un cours ---------- */
+.crumbs { margin-bottom: 1.5rem; font-size: 0.95rem; }
+.crumbs a { color: var(--muted); }
+
+.prose { --phase: var(--accent); max-width: 70ch; }
+.prose h1 { padding-bottom: 0.6em; border-bottom: 4px solid var(--phase); margin-bottom: 1.2em; }
+.prose h2 { margin-top: 2.2em; }
+.prose h3 { margin-top: 1.8em; }
+.prose p, .prose li { max-width: 68ch; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--phase);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+.prose blockquote p { margin: 0.35rem 0; }
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  line-height: 1.5;
+}
+.prose pre code { background: none; padding: 0; }
+
+.table-scroll { overflow-x: auto; margin: 1.5rem 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.prose th, .prose td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { font-family: var(--font-display); font-weight: 650; border-bottom: 2px solid var(--ink); }
+
+.prose li.task { list-style: none; margin-left: -1.4rem; }
+.prose li.task input {
+  width: 1.1rem; height: 1.1rem; margin: 0 0.6rem 0 0; vertical-align: -0.15em;
+  accent-color: var(--phase); cursor: pointer;
+}
+.source { margin-top: 3rem; font-size: 0.9rem; }
+
+/* ---------- 9. Mobile ---------- */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar {
+    position: sticky;
+    z-index: 5;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .menu-toggle { display: block; margin-left: auto; }
+  #nav { display: none; width: 100%; }
+  #nav.open { display: flex; }
+  .theme-toggle { display: none; margin: 0; }
+  #nav.open + .theme-toggle { display: block; }
+  main { padding-top: 2rem; }
+  .doc-link { grid-template-columns: 1fr auto; }
+  .doc-kind { grid-column: 1 / -1; }
+}
+
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

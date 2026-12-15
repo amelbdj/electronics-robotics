@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon atelier électronique</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='10' width='26' height='12' rx='6' fill='%23c9b089'/><rect x='9' y='10' width='3' height='12' fill='%23804a2a'/><rect x='15' y='10' width='3' height='12' fill='%23c8302c'/><rect x='21' y='10' width='3' height='12' fill='%23e8822a'/></svg>" />
+    <!-- Avant d'afficher quoi que ce soit, on applique le thème choisi
+         (évite un "flash" blanc quand on est en mode sombre). -->
+    <script>
+      const saved = localStorage.getItem('theme');
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <div class="layout">
+      <header class="sidebar">
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Mon atelier<br />électronique</span>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav" aria-label="Navigation principale"></nav>
+        <button class="theme-toggle" type="button"></button>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
